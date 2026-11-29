@@ -70,7 +70,7 @@ function SiteHeader() {
         </Link>
         <form action="/search" method="get" role="search" aria-label="Search walking tours" className="col-span-2 row-start-2 flex h-12 min-w-0 items-center overflow-hidden rounded-lg border border-[#b9cbbb] bg-[#f7faf5] focus-within:border-[#176347] focus-within:ring-2 focus-within:ring-[#176347]/20 xl:col-span-1 xl:col-start-2 xl:row-start-1">
           <label htmlFor="header-search" className="sr-only">Search a city, country, or landmark</label>
-          <input id="header-search" type="search" name="q" placeholder="Search a city, country, or landmark" className="h-full min-w-0 flex-1 bg-transparent px-4 text-base text-[#25382f] outline-none placeholder:text-[#5d7162]" />
+          <input id="header-search" type="search" name="q" placeholder="Search places" className="h-full min-w-0 flex-1 bg-transparent px-4 text-base text-[#25382f] outline-none placeholder:text-[#5d7162]" />
           <button type="submit" aria-label="Search" className="inline-flex h-full shrink-0 items-center justify-center gap-2 bg-[#245c49] px-4 text-base font-semibold text-white transition hover:bg-[#193f33] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white sm:px-5">
             <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4 4" /></svg>
             <span className="hidden sm:inline">Search</span>
