@@ -134,7 +134,8 @@ export default function WorldMapClient({ tours, fullWidth, heightClassName, fitT
     const { clientWidth, clientHeight } = map.getCanvas();
     // Frame the planet itself, not a worldwide rectangle of tour coordinates.
     // A consistent, equator-facing view avoids starting near the polar pan limit.
-    const zoom = Math.max(0, Math.min(1.3, Math.log2(Math.min(clientWidth, clientHeight) / 256)));
+    const desktopZoomBoost = window.matchMedia("(min-width: 1280px)").matches ? 0.4 : 0;
+    const zoom = Math.max(0, Math.min(1.3, Math.log2(Math.min(clientWidth, clientHeight) / 256))) + desktopZoomBoost;
     map.easeTo({ center: [10, 20], zoom, bearing: 0, pitch: 0, padding: 0, duration });
   };
   const exploreCountry = (name: string) => {

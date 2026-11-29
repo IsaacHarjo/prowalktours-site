@@ -4,6 +4,7 @@ import Link from "next/link";
 import HeaderScrollBehavior from "../components/HeaderScrollBehavior";
 import SiteNavigation, { type NavItem } from "../components/SiteNavigation";
 import SiteAnalytics from "../components/SiteAnalytics";
+import SiteFooter from "../components/SiteFooter";
 import "./globals.css";
 
 const navItems: NavItem[] = [
@@ -16,44 +17,6 @@ const navItems: NavItem[] = [
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact-us" },
 ];
-
-const socialLinks = {
-  facebook: "https://facebook.com/prowalktours",
-  instagram: "https://instagram.com/prowalktours",
-  linkedin: "https://www.linkedin.com/in/isaac-harjo-87374b71/",
-  x: "https://x.com/ProwalkTours",
-  tiktok: "https://www.tiktok.com/@prowalktours",
-  youtube: "https://www.youtube.com/@ProwalkTours",
-};
-
-const footerSections = {
-  explore: [
-    { label: "Where I’m Going Next", href: "/where-next" },
-    { label: "Christmas Markets", href: "/christmas-markets" },
-    { label: "Explore", href: "/search" },
-    { label: "Italy", href: "/destinations/italy" },
-    { label: "Campania", href: "/search?q=Campania" },
-    { label: "Naples", href: "/search?q=Naples" },
-  ],
-  resources: [
-    { label: "About Prowalk Tours", href: "/about" },
-    { label: "Contact Us", href: "/contact-us" },
-    { label: "Filming Gear", href: "/filming-gear" },
-    { label: "Press & Partnerships", href: "/press" },
-    { label: "Licensing", href: "/licensing" },
-    { label: "Featured Walk", href: "/videos/naples-daytime-walk-2023" },
-    { label: "YouTube Channel", href: socialLinks.youtube },
-    { label: "Travel Videos", href: "/search" },
-  ],
-  social: [
-    { label: "Instagram", href: socialLinks.instagram },
-    { label: "YouTube", href: socialLinks.youtube },
-    { label: "TikTok", href: socialLinks.tiktok },
-    { label: "Facebook", href: socialLinks.facebook },
-    { label: "LinkedIn", href: socialLinks.linkedin },
-    { label: "X", href: socialLinks.x },
-  ],
-};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.prowalktours.com"),
@@ -80,94 +43,6 @@ function SiteHeader() {
       </div>
       <SiteNavigation items={navItems} />
     </header>
-  );
-}
-
-function SiteFooter() {
-  return (
-    <footer className="border-t border-[#d8c7b5] bg-[#f7f1e8] text-[#3d3327]">
-      <div className="mx-auto max-w-7xl px-6 py-12 lg:px-10">
-        <div className="mt-8 grid gap-8 md:grid-cols-2 xl:grid-cols-4">
-          <div>
-            <p className="text-2xl font-bold tracking-[0.16em] text-[#3d3327]">
-              PROWALK TOURS
-            </p>
-            <p className="mt-3 max-w-sm text-[15px] font-semibold leading-7 text-[#6e5a45]">
-              Your first step before you travel.
-            </p>
-            <p className="mt-2 max-w-sm text-[15px] leading-7 text-[#6e5a45]">
-              Explore through my walks. Plan a journey of your own.
-            </p>
-          </div>
-
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#9a735a]">
-              Explore
-            </p>
-            <ul className="mt-3 space-y-2 text-[15px] leading-7 text-[#5c4c33]">
-              {footerSections.explore.map((item) => (
-                <li key={item.label}>
-                  <Link href={item.href} className="inline-flex min-h-6 items-center transition hover:text-[#167fd5]">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#9a735a]">
-              Resources
-            </p>
-            <ul className="mt-3 space-y-2 text-[15px] leading-7 text-[#5c4c33]">
-              {footerSections.resources.map((item) => (
-                <li key={item.label}>
-                  {item.href.startsWith("http") ? (
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex min-h-6 items-center transition hover:text-[#167fd5]"
-                    >
-                      {item.label}
-                    </a>
-                  ) : (
-                    <Link href={item.href} className="inline-flex min-h-6 items-center transition hover:text-[#167fd5]">
-                      {item.label}
-                    </Link>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#9a735a]">
-              Follow my walks
-            </p>
-            <ul className="mt-3 grid grid-cols-2 gap-x-5 text-base leading-7 text-[#5c4c33]">
-              {footerSections.social.map((item) => (
-                <li key={item.label}>
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex min-h-11 items-center underline-offset-4 transition hover:text-[#176347] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176347]"
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <div className="mt-8 border-t border-[#dccbb7] pt-4 text-sm text-[#7c6b59]">
-          <p>© 2026 Prowalk Tours. All rights reserved.</p>
-          <nav aria-label="Legal" className="mt-3 flex flex-wrap gap-x-6 gap-y-3"><Link href="/privacy-policy" className="inline-flex min-h-6 items-center underline underline-offset-4">Privacy Policy</Link><Link href="/terms-of-use" className="inline-flex min-h-6 items-center underline underline-offset-4">Terms of Use</Link></nav>
-        </div>
-      </div>
-    </footer>
   );
 }
 

@@ -137,7 +137,7 @@ export default function HomeClient({ mappedTours, featuredVideo, featuredGuide }
           ].map(item => <Link key={item.href} href={item.href} className="group flex flex-col rounded-2xl border border-[#d8e0d7] bg-white p-7 transition hover:border-[#176347] hover:shadow-sm">
             <h3 className="text-xl font-semibold">{item.title}</h3>
             <p className="mt-4 flex-1 text-sm leading-7 text-[#657069]">{item.text}</p>
-            <span className={textLink + " mt-5 group-hover:underline"}>{item.action} →</span>
+            <span className={textLink + " mt-5 group-hover:underline"}>{item.action}{"\u00a0→"}</span>
           </Link>)}
         </div>
       </section>
