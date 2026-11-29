@@ -15,6 +15,7 @@ const navItems: NavItem[] = [
   { label: "Watch the Walks", href: "/search" },
   { label: "Map", href: "/#world-map" },
   { label: "Christmas Markets", href: "/christmas-markets" },
+  { label: "Where Next", href: "/where-next" },
   { label: "Filming Gear", href: "/filming-gear" },
   { label: "Licensing", href: "/licensing" },
   { label: "About", href: "/about" },
@@ -32,6 +33,7 @@ const socialLinks = {
 
 const footerSections = {
   explore: [
+    { label: "Where I’m Going Next", href: "/where-next" },
     { label: "Christmas Markets", href: "/christmas-markets" },
     { label: "Explore", href: "/search" },
     { label: "Italy", href: "/destinations/italy" },

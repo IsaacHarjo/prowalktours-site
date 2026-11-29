@@ -69,6 +69,10 @@ export default function HomeClient({ videos, mappedTours, featuredVideo, feature
             <LiveSearchBar videos={videos} />
           </div>
           <p className="mt-4 text-xs leading-6 tracking-wide text-[#657069]">{mappedTours.length} tours · {countryCount} countries · 4K video & binaural audio</p>
+          <Link href="/where-next" className="mt-5 inline-flex min-h-12 flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-[#d6e0d4] bg-[#edf1ed] px-4 py-3 text-sm text-[#25382f] transition hover:border-[#8fa88e] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#245c49]">
+            <span className="font-semibold underline underline-offset-4">Where I’m Going Next</span>
+            <span>See my trip dates and suggest a place to film.</span>
+          </Link>
         </div>
       </section>
       <section className={sectionWidth + " scroll-mt-20 py-10 lg:py-14"} aria-labelledby="featured-heading" id="latest-walk">
