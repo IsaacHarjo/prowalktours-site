@@ -58,21 +58,9 @@ export default function HomeClient({ mappedTours, featuredVideo, featuredGuide }
   const countryCount = new Set(mappedTours.map(tour => tour.country)).size;
   return (
     <div className="bg-[#fcfaf7] text-[#25382f]">
-      <section className={sectionWidth + " pb-5 pt-10 sm:pt-14 lg:pt-16"}>
-        <div className="relative z-10">
-          <p className={eyebrow}>Prowalk Tours</p>
-          <h1 className="mt-4 text-4xl font-semibold leading-[1.08] tracking-[-0.035em] sm:text-5xl lg:text-6xl">Your first step before you travel.</h1>
-          <p className="mt-5 text-base leading-7 text-[#657069] sm:text-lg">Explore through my walks. Plan a journey of your own.</p>
-          <p className="mt-4 text-xs leading-6 tracking-wide text-[#657069]">{mappedTours.length} tours · {countryCount} countries · 4K video & binaural audio</p>
-          <Link href="/where-next" className="mt-5 inline-flex min-h-12 flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-[#d6e0d4] bg-[#edf1ed] px-4 py-3 text-sm text-[#25382f] transition hover:border-[#8fa88e] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#245c49]">
-            <span className="font-semibold underline underline-offset-4">Where I’m Going Next</span>
-            <span>See my trip dates and suggest a place to film.</span>
-          </Link>
-        </div>
-      </section>
       <section className={sectionWidth + " scroll-mt-20 py-10 lg:py-14"} aria-labelledby="featured-heading" id="latest-walk">
         <div className="flex flex-wrap items-end justify-between gap-3">
-          <div><p className={eyebrow}>Start watching</p><h2 id="featured-heading" className="mt-2 text-3xl font-semibold tracking-tight">Your next walk starts here</h2></div>
+          <div><p className={eyebrow}>Start watching</p><h1 id="featured-heading" className="mt-2 text-3xl font-semibold tracking-tight">Your next walk starts here</h1></div>
           <Link href="/search" className={textLink}>Browse all walks →</Link>
         </div>
         <div className="mt-7 grid gap-10 md:grid-cols-2 md:gap-8">
@@ -82,7 +70,7 @@ export default function HomeClient({ mappedTours, featuredVideo, featuredGuide }
               <span className="absolute bottom-4 left-4 rounded-full bg-white px-4 py-2 text-xs font-semibold">Newest walk</span>
             </Link>
             <p className={eyebrow + " mt-5"}>{[featuredVideo.city, featuredVideo.country].filter(Boolean).join(", ") || "Latest from Prowalk Tours"}</p>
-            <h3 className="mt-2 text-2xl font-semibold leading-snug"><Link href={featuredVideo.youtubeUrl} target="_blank" rel="noreferrer" className="hover:underline">{featuredVideo.siteTitle}</Link></h3>
+            <h2 className="mt-2 text-2xl font-semibold leading-snug"><Link href={featuredVideo.youtubeUrl} target="_blank" rel="noreferrer" className="hover:underline">{featuredVideo.siteTitle}</Link></h2>
             <p className="mt-3 text-sm leading-7 text-[#657069]">{featuredVideo.shortDescription}</p>
             <div className="mt-4 flex flex-col items-start gap-1">
               {featuredGuide && <Link href={featuredGuide.href} className="inline-flex min-h-11 items-center rounded-full bg-[#176347] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#104a34]">{featuredGuide.label}</Link>}
@@ -95,11 +83,15 @@ export default function HomeClient({ mappedTours, featuredVideo, featuredGuide }
               <span className="absolute bottom-4 left-4 rounded-full bg-white px-4 py-2 text-xs font-semibold">Christmas markets · 2026</span>
             </Link>
             <p className={eyebrow + " mt-5"}>Lights, markets & winter evenings</p>
-            <h3 className="mt-2 text-2xl font-semibold leading-snug"><Link href="/christmas-markets" className="hover:underline">Plan your 2026 European Christmas market trip</Link></h3>
+            <h2 className="mt-2 text-2xl font-semibold leading-snug"><Link href="/christmas-markets" className="hover:underline">Plan your 2026 European Christmas market trip</Link></h2>
             <p className="mt-3 text-sm leading-7 text-[#657069]">Start with my Colmar guide for market dates, a suggested walking route and photo spots. You can also watch the walks from my Christmas trips.</p>
             <Link href="/christmas-markets" className={textLink + " mt-2"}>Find your Christmas destination →</Link>
           </article>
         </div>
+        <Link href="/where-next" className="mt-8 flex min-h-12 flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-[#d6e0d4] bg-[#edf1ed] px-4 py-3 text-sm text-[#25382f] transition hover:border-[#8fa88e] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#245c49]">
+          <span className="font-semibold underline underline-offset-4">Where I’m Going Next</span>
+          <span>See my trip dates and suggest a place to film.</span>
+        </Link>
       </section>
 
       <section id="world-map" className="scroll-mt-20 bg-[#edf1ed] py-12 lg:py-16" aria-labelledby="map-heading">

@@ -65,8 +65,9 @@ function SiteHeader() {
   return (
     <header data-site-header className="sticky top-0 z-50 border-b border-[#dce3da] bg-white transition-transform duration-200 motion-reduce:transition-none max-xl:[html[data-header-hidden]_&]:-translate-y-full xl:-top-24 xl:has(input:focus):top-0">
       <div className="mx-auto grid h-32 max-w-7xl grid-cols-[1fr_auto] grid-rows-[4rem_4rem] items-center px-5 sm:px-8 xl:h-24 xl:grid-cols-[auto_minmax(0,42rem)] xl:grid-rows-1 xl:justify-between xl:gap-16 xl:px-10">
-        <Link href="/" className="inline-flex w-fit items-center rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#176347]" aria-label="Prowalk Tours homepage">
+        <Link href="/" className="inline-flex w-fit flex-col items-start gap-1 rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#176347]" aria-label="Prowalk Tours homepage">
           <Image src="/logo/prowalk-logo-horizontal.png" alt="Prowalk Tours" width={220} height={48} className="h-auto w-[160px] min-[360px]:w-[210px] sm:w-[280px] xl:w-[300px]" priority />
+          <span className="font-serif text-xs leading-4 italic text-[#496353] sm:text-sm sm:leading-5 xl:text-base">Your first step before you travel.</span>
         </Link>
         <form action="/search" method="get" role="search" aria-label="Search walking tours" className="col-span-2 row-start-2 flex h-12 min-w-0 items-center overflow-hidden rounded-lg border border-[#b9cbbb] bg-[#f7faf5] focus-within:border-[#176347] focus-within:ring-2 focus-within:ring-[#176347]/20 xl:col-span-1 xl:col-start-2 xl:row-start-1">
           <label htmlFor="header-search" className="sr-only">Search a city, country, or landmark</label>
