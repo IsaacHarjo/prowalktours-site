@@ -2,11 +2,11 @@
 
 import { useEffect } from "react";
 
-// Phones only: slide the site header away while scrolling down and bring it
+// Below the desktop menu breakpoint: slide the header away on downward scroll
 // back on any upward scroll. It stays visible near the top of the page, while
 // the mobile menu is open and while keyboard focus is inside it. The state is
 // a data attribute on <html>; the header and pinned bars react to it in CSS.
-const phoneQuery = "(max-width: 767px)";
+const phoneQuery = "(max-width: 1279px)";
 const threshold = 8;
 
 export default function HeaderScrollBehavior() {
@@ -23,7 +23,7 @@ export default function HeaderScrollBehavior() {
       const delta = y - lastY;
       const menuOpen = !!document.getElementById("mobile-navigation");
       const focusInHeader = !!header && header.contains(document.activeElement);
-      if (!phone.matches || menuOpen || focusInHeader || y < 80) {
+      if (!phone.matches || menuOpen || focusInHeader || y < 144) {
         show();
         lastY = y;
         return;

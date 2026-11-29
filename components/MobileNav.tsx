@@ -5,9 +5,10 @@ import { useRef, useState } from "react";
 
 type MobileNavProps = {
   items: { label: string; href: string }[];
+  activeHref?: string;
 };
 
-export default function MobileNav({ items }: MobileNavProps) {
+export default function MobileNav({ items, activeHref }: MobileNavProps) {
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -18,11 +19,15 @@ export default function MobileNav({ items }: MobileNavProps) {
         ref={buttonRef}
         type="button"
         onClick={() => setOpen(!open)}
-        className="absolute right-4 flex items-center justify-center rounded-lg p-2 text-[#5c4c33] transition hover:bg-[#f8f3ec] xl:hidden"
+        onKeyDown={(event) => {
+          if (event.key === "Escape") setOpen(false);
+        }}
+        className="absolute right-5 top-2 flex min-h-12 items-center justify-center gap-2 rounded-lg px-2 text-[#344b3d] transition hover:bg-[#edf1ed] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176347] sm:right-8 xl:hidden"
         aria-label={open ? "Close menu" : "Open menu"}
         aria-expanded={open}
         aria-controls="mobile-navigation"
       >
+        <span className="text-sm font-semibold">Menu</span>
         {open ? (
           <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M6 6l12 12M6 18L18 6" />
@@ -38,7 +43,7 @@ export default function MobileNav({ items }: MobileNavProps) {
       {open ? (
         <div
           id="mobile-navigation"
-          className="absolute left-0 right-0 top-16 z-50 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-[#d8c7b5] bg-white shadow-lg xl:hidden"
+          className="absolute left-0 right-0 top-32 z-50 max-h-[calc(100dvh-8rem)] overflow-y-auto border-b border-[#dce3da] bg-white shadow-lg xl:hidden"
           onKeyDown={(event) => {
             if (event.key === "Escape") {
               setOpen(false);
@@ -52,8 +57,9 @@ export default function MobileNav({ items }: MobileNavProps) {
                 <li key={item.label}>
                   <Link
                     href={item.href}
+                    aria-current={activeHref === item.href ? "page" : undefined}
                     onClick={() => setOpen(false)}
-                    className="block rounded-xl px-4 py-3 text-[16px] font-semibold text-[#3d3327] transition hover:bg-[#f8f3ec]"
+                    className={"block rounded-lg border-l-[3px] px-4 py-3 text-base font-semibold transition hover:bg-[#edf1ed] focus-visible:outline-2 focus-visible:outline-[#176347] " + (activeHref === item.href ? "border-[#176347] bg-[#edf1ed] text-[#176347]" : "border-transparent text-[#344b3d]")}
                   >
                     {item.label}
                   </Link>

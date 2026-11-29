@@ -1,11 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import LiveSearchBar from "../components/LiveSearchBar";
 import Image from "next/image";
 import ThumbnailImg from "../components/ThumbnailImg";
 import WorldMapClient from "../components/WorldMapClient";
-import type { DiscoveryVideo, WorldTour } from "../lib/tours/types";
+import type { WorldTour } from "../lib/tours/types";
 import type { FeaturedWalk } from "../lib/youtube/latestWalk";
 import type { FeaturedGuide } from "../lib/youtube/featuredGuide";
 
@@ -55,7 +54,7 @@ const sectionWidth = "mx-auto max-w-7xl px-5 sm:px-8 lg:px-10";
 const eyebrow = "text-xs font-semibold uppercase tracking-[0.18em] text-[#607767]";
 const textLink = "inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#176347] underline-offset-4 hover:underline";
 
-export default function HomeClient({ videos, mappedTours, featuredVideo, featuredGuide }: { videos: DiscoveryVideo[]; mappedTours: WorldTour[]; featuredVideo?: FeaturedWalk; featuredGuide?: FeaturedGuide }) {
+export default function HomeClient({ mappedTours, featuredVideo, featuredGuide }: { mappedTours: WorldTour[]; featuredVideo?: FeaturedWalk; featuredGuide?: FeaturedGuide }) {
   const countryCount = new Set(mappedTours.map(tour => tour.country)).size;
   return (
     <div className="bg-[#fcfaf7] text-[#25382f]">
@@ -64,10 +63,6 @@ export default function HomeClient({ videos, mappedTours, featuredVideo, feature
           <p className={eyebrow}>Prowalk Tours</p>
           <h1 className="mt-4 text-4xl font-semibold leading-[1.08] tracking-[-0.035em] sm:text-5xl lg:text-6xl">Your first step before you travel.</h1>
           <p className="mt-5 text-base leading-7 text-[#657069] sm:text-lg">Explore through my walks. Plan a journey of your own.</p>
-          <div className="mt-7 max-w-3xl">
-            <p className="mb-3 text-sm font-semibold">Where would you like to explore?</p>
-            <LiveSearchBar videos={videos} />
-          </div>
           <p className="mt-4 text-xs leading-6 tracking-wide text-[#657069]">{mappedTours.length} tours · {countryCount} countries · 4K video & binaural audio</p>
           <Link href="/where-next" className="mt-5 inline-flex min-h-12 flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-[#d6e0d4] bg-[#edf1ed] px-4 py-3 text-sm text-[#25382f] transition hover:border-[#8fa88e] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#245c49]">
             <span className="font-semibold underline underline-offset-4">Where I’m Going Next</span>
