@@ -6,9 +6,11 @@ export const featuredChristmasCities: Record<string, string[]> = {
 };
 // Filmed destinations can appear before their videos enter the published catalogue.
 export const upcomingChristmasDestinations = [
+  { country: "Denmark", city: "Copenhagen", region: "Capital Region", filmedYear: 2025 },
   { country: "Germany", city: "Freiburg", region: "Baden-Württemberg", filmedYear: 2025 },
 ];
 export const christmasDestinationImages: Record<string, string> = {
+  "Denmark/Copenhagen": "/copenhagen-christmas-guide/hero.jpg",
   "Switzerland/Basel": "/basel-christmas-guide/hero.webp",
   "Germany/Freiburg": "/images/homepage/freiburg-christmas-market.jpg",
   "France/Kaysersberg": "/kaysersberg-christmas-market-day-walk-2025/kaysersberg-introduction.webp",

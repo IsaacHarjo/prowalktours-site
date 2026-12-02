@@ -1,5 +1,6 @@
 export function christmasMarketHref(city: string): string | undefined {
   switch (city) {
+    case "Copenhagen": return "/christmas-markets/copenhagen";
     case "Colmar": return "/christmas-markets/colmar";
     case "Ribeauvillé": return "/christmas-markets/ribeauville";
     case "Kaysersberg": return "/christmas-markets/kaysersberg";

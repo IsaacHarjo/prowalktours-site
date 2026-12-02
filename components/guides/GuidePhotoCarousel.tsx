@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useId, useRef, useState } from "react";
 import type { GuidePhoto } from "../../lib/guides/types";
 
-export default function GuidePhotoCarousel({ photos, title = "Photos from my Colmar visits" }: { photos: (GuidePhoto & { description?: string })[]; title?: string }) {
+export default function GuidePhotoCarousel({ photos, title = "Photos from my Colmar visits", city = "Colmar" }: { photos: (GuidePhoto & { description?: string })[]; title?: string; city?: string }) {
   const rail = useRef<HTMLUListElement>(null);
   const railId = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -39,7 +39,7 @@ export default function GuidePhotoCarousel({ photos, title = "Photos from my Col
         advanceEnlarged(direction);
       } else advance(direction);
     }}>
-    <ul ref={rail} id={railId} tabIndex={0} aria-label="Colmar photos" className="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain rounded-2xl pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#176347]">
+    <ul ref={rail} id={railId} tabIndex={0} aria-label={`${city} photos`} className="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain rounded-2xl pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#176347]">
       {photos.map((photo, index) => <li key={photo.src} className="min-w-0 shrink-0 basis-full snap-start sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-3rem)/4)]" aria-label={`Photo ${index + 1} of ${photos.length}`}>
         <figure className="relative">
           <button type="button" aria-label={`Enlarge photo: ${photo.caption ?? photo.alt}`} aria-haspopup="dialog" aria-describedby={photo.description ? `${railId}-description-${index}` : undefined}
@@ -54,8 +54,8 @@ export default function GuidePhotoCarousel({ photos, title = "Photos from my Col
       </li>)}
     </ul>
     {photos.length > 1 && <div className="pointer-events-none absolute inset-x-0 top-0 aspect-video sm:aspect-[32/9] lg:aspect-[64/9]">
-      <button type="button" aria-label="Previous Colmar photo" aria-controls={railId} onClick={() => advance(-1)} className="pointer-events-auto absolute left-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#dce1d6] bg-white/95 text-2xl text-[#25382f] shadow-md hover:bg-[#e6eee3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176347] sm:-left-4"><span aria-hidden="true">←</span></button>
-      <button type="button" aria-label="Next Colmar photo" aria-controls={railId} onClick={() => advance(1)} className="pointer-events-auto absolute right-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#dce1d6] bg-white/95 text-2xl text-[#25382f] shadow-md hover:bg-[#e6eee3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176347] sm:-right-4"><span aria-hidden="true">→</span></button>
+      <button type="button" aria-label={`Previous ${city} photo`} aria-controls={railId} onClick={() => advance(-1)} className="pointer-events-auto absolute left-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#dce1d6] bg-white/95 text-2xl text-[#25382f] shadow-md hover:bg-[#e6eee3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176347] sm:-left-4"><span aria-hidden="true">←</span></button>
+      <button type="button" aria-label={`Next ${city} photo`} aria-controls={railId} onClick={() => advance(1)} className="pointer-events-auto absolute right-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#dce1d6] bg-white/95 text-2xl text-[#25382f] shadow-md hover:bg-[#e6eee3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176347] sm:-right-4"><span aria-hidden="true">→</span></button>
     </div>}
     <dialog ref={dialogRef} aria-labelledby={dialogTitleId} onClose={() => setSelectedIndex(null)}
       onClick={event => { if (event.target === event.currentTarget) dialogRef.current?.close(); }}
