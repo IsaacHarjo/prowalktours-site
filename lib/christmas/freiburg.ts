@@ -4,7 +4,7 @@ export const freiburgGuide = {
   url: "https://www.prowalktours.com/christmas-markets/freiburg",
   title: "Freiburg Christmas Market 2026: My Guide & Walking Route | Prowalk Tours",
   description: "Explore Freiburg at Christmas with my Old Town walk, market stops, 2026 dates and opening hours, and practical links for planning your visit.",
-  hero: { src: "/images/homepage/freiburg-christmas-market.jpg", alt: "Lights and wooden stalls on my Christmas market visit in Freiburg" },
+  hero: { src: "/freiburg-christmas-guide/hero.webp", alt: "Christmas stalls and illuminated trees on my evening visit to Rathausplatz in Freiburg" },
   personalTake: "What I enjoyed most about Freiburg was the feeling of being part of everyday life. On the day I visited, the regular market was running on Münsterplatz, with flowers, meats and cheeses alongside the Christmas atmosphere. It seemed to draw mostly local people, and it didn’t feel overly crowded.",
   personalTakeMore: "After visiting a different Christmas market almost every day, that mix was a welcome change. I noticed the Black Forest character in the food and some of the Christmas merchandise, and Freiburg felt less commercial to me. I visited with my friend Bobby during our December 2025 trip, which started in Basel and took us through Alsace up to Strasbourg.",
   filmedOn: "16 December 2025",
