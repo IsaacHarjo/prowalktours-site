@@ -1,0 +1,93 @@
+{
+  "hero": {
+    "src": "/oslo-christmas-guide/hero.webp",
+    "alt": "My evening view of the illuminated carousel and Ferris wheel at Spikersuppa",
+    "caption": "Jul i Vinterland after dark",
+    "width": 1920,
+    "height": 1080
+  },
+  "hero-mobile": {
+    "src": "/oslo-christmas-guide/hero-mobile.webp",
+    "alt": "My view of the Christmas lights and Ferris wheel at Spikersuppa",
+    "caption": "Evening lights at Spikersuppa",
+    "width": 900,
+    "height": 1200
+  },
+  "parliament": {
+    "src": "/oslo-christmas-guide/parliament.webp",
+    "alt": "The Norwegian Parliament at the start of my Oslo walk",
+    "caption": "Stortinget",
+    "width": 1200,
+    "height": 554
+  },
+  "market-day": {
+    "src": "/oslo-christmas-guide/market-day.webp",
+    "alt": "My daytime view toward the Ferris wheel at Spikersuppa",
+    "caption": "Spikersuppa in daylight",
+    "width": 1200,
+    "height": 554
+  },
+  "ice-rink": {
+    "src": "/oslo-christmas-guide/ice-rink.webp",
+    "alt": "Skaters beneath the lights in my evening view of Spikersuppa",
+    "caption": "The rink at Spikersuppa",
+    "width": 1440,
+    "height": 810
+  },
+  "light-tunnel": {
+    "src": "/oslo-christmas-guide/light-tunnel.webp",
+    "alt": "The illuminated arches along my walk through Jul i Vinterland",
+    "caption": "Walk beneath the lights",
+    "width": 1440,
+    "height": 810
+  },
+  "market-stall": {
+    "src": "/oslo-christmas-guide/market-stall.webp",
+    "alt": "A stall filled with food and gifts on my evening market walk",
+    "caption": "Inside the market",
+    "width": 1440,
+    "height": 810
+  },
+  "carousel": {
+    "src": "/oslo-christmas-guide/carousel.webp",
+    "alt": "The illuminated carousel and visitors in my evening walk",
+    "caption": "The carousel after dark",
+    "width": 1440,
+    "height": 810
+  },
+  "national-theatre": {
+    "src": "/oslo-christmas-guide/national-theatre.webp",
+    "alt": "My view of the National Theatre beside the market",
+    "caption": "Nationaltheatret",
+    "width": 1000,
+    "height": 1333
+  },
+  "royal-palace": {
+    "src": "/oslo-christmas-guide/royal-palace.webp",
+    "alt": "My view across the forecourt toward the Royal Palace",
+    "caption": "The Royal Palace",
+    "width": 1200,
+    "height": 900
+  },
+  "harbour": {
+    "src": "/oslo-christmas-guide/harbour.webp",
+    "alt": "Boats beside City Hall on my Oslo waterfront walk",
+    "caption": "The harbour beside City Hall",
+    "width": 1440,
+    "height": 665
+  },
+  "city-hall": {
+    "src": "/oslo-christmas-guide/city-hall.webp",
+    "alt": "My view of Oslo City Hall from the waterfront",
+    "caption": "Oslo City Hall",
+    "width": 1000,
+    "height": 1333
+  },
+  "karl-johans-gate": {
+    "src": "/oslo-christmas-guide/karl-johans-gate.webp",
+    "alt": "Christmas decorations above Karl Johans gate on my walk",
+    "caption": "Karl Johans gate",
+    "width": 1000,
+    "height": 1333
+  }
+}

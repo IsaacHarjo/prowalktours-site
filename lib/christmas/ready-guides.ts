@@ -1,5 +1,6 @@
 // Only completed guides belong here. Shared by the hub and homepage.
 export const readyChristmasGuides: Record<string, { href: string; description: string; detail: string }> = {
+    Oslo: { href: "/christmas-markets/oslo", description: "Explore Jul i Vinterland at Spikersuppa with my daytime route to the palace and harbour, market photos and evening walk.", detail: "Spikersuppa, palace & harbour" },
     Copenhagen: { href: "/christmas-markets/copenhagen", description: "Follow my suggested daytime route through the market squares and Nyhavn, with my evening walk and current visitor information.", detail: "Market squares, waterfront & evening lights" },
     Basel: { href: "/christmas-markets/basel", description: "Spend an afternoon and evening between the cathedral markets, Town Hall courtyard and Rhine with my walking route and 360° photos.", detail: "Cathedral lights, market stalls & Rhine views" },
     Strasbourg: { href: "/christmas-markets/strasbourg", description: "Explore the cathedral markets, the Grand Sapin and Petite France with my walking route and practical tips.", detail: "Cathedral streets, Christmas markets & canals" },

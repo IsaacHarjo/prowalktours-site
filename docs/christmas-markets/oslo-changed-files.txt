@@ -1,0 +1,45 @@
+Oslo guide files (local commit; not deployed)
+
+D:/Projects/prowalktours-site/app/christmas-markets/oslo/OsloGuideClient.tsx
+D:/Projects/prowalktours-site/app/christmas-markets/oslo/page.tsx
+D:/Projects/prowalktours-site/docs/christmas-markets/oslo-changed-files.txt
+D:/Projects/prowalktours-site/docs/christmas-markets/oslo-guide-provenance.json
+D:/Projects/prowalktours-site/docs/christmas-markets/oslo-guide-qr.png
+D:/Projects/prowalktours-site/docs/christmas-markets/oslo-guide-qr.svg
+D:/Projects/prowalktours-site/docs/christmas-markets/oslo-photo-sources.json
+D:/Projects/prowalktours-site/docs/christmas-markets/routes/oslo-day.kml
+D:/Projects/prowalktours-site/lib/christmas/destinations.ts
+D:/Projects/prowalktours-site/lib/christmas/guide-links.ts
+D:/Projects/prowalktours-site/lib/christmas/oslo-photos.json
+D:/Projects/prowalktours-site/lib/christmas/oslo-route.json
+D:/Projects/prowalktours-site/lib/christmas/oslo.ts
+D:/Projects/prowalktours-site/lib/christmas/ready-guides.ts
+D:/Projects/prowalktours-site/public/oslo-christmas-guide/carousel.webp
+D:/Projects/prowalktours-site/public/oslo-christmas-guide/city-hall.webp
+D:/Projects/prowalktours-site/public/oslo-christmas-guide/harbour.webp
+D:/Projects/prowalktours-site/public/oslo-christmas-guide/hero-mobile.webp
+D:/Projects/prowalktours-site/public/oslo-christmas-guide/hero.webp
+D:/Projects/prowalktours-site/public/oslo-christmas-guide/ice-rink.webp
+D:/Projects/prowalktours-site/public/oslo-christmas-guide/karl-johans-gate.webp
+D:/Projects/prowalktours-site/public/oslo-christmas-guide/light-tunnel.webp
+D:/Projects/prowalktours-site/public/oslo-christmas-guide/market-day.webp
+D:/Projects/prowalktours-site/public/oslo-christmas-guide/market-stall.webp
+D:/Projects/prowalktours-site/public/oslo-christmas-guide/national-theatre.webp
+D:/Projects/prowalktours-site/public/oslo-christmas-guide/parliament.webp
+D:/Projects/prowalktours-site/public/oslo-christmas-guide/royal-palace.webp
+D:/Projects/prowalktours-site/scripts/create-oslo-guide-qr.cjs
+D:/Projects/prowalktours-site/scripts/import-oslo-route.cjs
+D:/Projects/prowalktours-site/scripts/prepare-oslo-guide.cjs
+
+Temporary review files (not committed)
+D:/Projects/prowalktours-site/tmp/oslo-contact-sheets.cjs
+D:/Projects/prowalktours-site/tmp/oslo-day-source.kml
+D:/Projects/prowalktours-site/tmp/oslo-sheet-1.jpg
+D:/Projects/prowalktours-site/tmp/oslo-sheet-2.jpg
+D:/Projects/prowalktours-site/tmp/oslo-sheet-3.jpg
+D:/Projects/prowalktours-site/tmp/oslo-sheet-4.jpg
+D:/Projects/prowalktours-site/tmp/oslo-sheet-5.jpg
+D:/Projects/prowalktours-site/tmp/oslo-smoke-results.json
+
+Validation: production build, TypeScript, targeted ESLint, tour data, 126-route smoke check, image paths, exact KML comparison, QR decode at 2160/512/256 px, desktop 1440x1000 and mobile 390x844 checks passed.
+The full route smoke check retains the two documented existing privacy/terms noindex exceptions.

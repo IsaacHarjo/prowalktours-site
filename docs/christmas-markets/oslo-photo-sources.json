@@ -1,0 +1,57 @@
+{
+  "sourceDirectory": "D:/Prowalk Tours Media Library/Christmas Markets/Norway/Oslo/Originals/2025",
+  "selections": [
+    {
+      "file": "Oslo Night 190.jpg",
+      "output": "public/oslo-christmas-guide/hero.webp"
+    },
+    {
+      "file": "IMG_2351.JPG",
+      "output": "public/oslo-christmas-guide/hero-mobile.webp"
+    },
+    {
+      "file": "20251122_112647.jpg",
+      "output": "public/oslo-christmas-guide/parliament.webp"
+    },
+    {
+      "file": "20251122_112641.jpg",
+      "output": "public/oslo-christmas-guide/market-day.webp"
+    },
+    {
+      "file": "Oslo Night 140.jpg",
+      "output": "public/oslo-christmas-guide/ice-rink.webp"
+    },
+    {
+      "file": "Oslo Night 210.jpg",
+      "output": "public/oslo-christmas-guide/light-tunnel.webp"
+    },
+    {
+      "file": "Oslo Night 70.jpg",
+      "output": "public/oslo-christmas-guide/market-stall.webp"
+    },
+    {
+      "file": "Oslo Night 20.jpg",
+      "output": "public/oslo-christmas-guide/carousel.webp"
+    },
+    {
+      "file": "IMG_2238.JPG",
+      "output": "public/oslo-christmas-guide/national-theatre.webp"
+    },
+    {
+      "file": "IMG_2246.JPG",
+      "output": "public/oslo-christmas-guide/royal-palace.webp"
+    },
+    {
+      "file": "20251122_115124.jpg",
+      "output": "public/oslo-christmas-guide/harbour.webp"
+    },
+    {
+      "file": "IMG_2273.JPG",
+      "output": "public/oslo-christmas-guide/city-hall.webp"
+    },
+    {
+      "file": "IMG_2284.JPG",
+      "output": "public/oslo-christmas-guide/karl-johans-gate.webp"
+    }
+  ]
+}
