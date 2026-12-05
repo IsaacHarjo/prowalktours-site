@@ -54,8 +54,8 @@ function eveningStop(id: string, name: string, placemarkName: string, text: stri
   };
 }
 
-export const copenhagenStops: VisitorMapStop[] = [
-  { ...eveningStop('city-hall', 'Rådhuspladsen', '1:40:18 Rådhuspladsen', 'Start where my daytime route begins, at City Hall Square. This is a late stop in my evening walk, so the video link shows the square after dark. Check the current market dates below before planning a stall visit.', 'photo'), coordinates: source.dayRoute[0] as MapCoordinate, icon: 'start' },
+const routeStops: VisitorMapStop[] = [
+  { ...eveningStop('city-hall', 'Rådhuspladsen', '1:40:18 Rådhuspladsen', 'Start where my daytime route begins, at City Hall Square. I return to the square near the end of my evening walk, so you can also see it after dark. Check the current market dates below before planning a stall visit.', 'photo'), coordinates: source.dayRoute[0] as MapCoordinate, icon: 'start' },
   eveningStop('nytorv', 'Nytorv & Gammeltorv', '0:52 Nytorv Christmas Market', 'From City Hall Square, follow my route along Frederiksberggade to the two neighbouring squares. My evening map labels stalls here as Nytorv and Hans Christian Andersen markets; the current organizer’s information covers Nytorv and Gammeltorv together.'),
   eveningStop('hojbro-plads', 'Højbro Plads', '21:48 Højbro Plads Christmas Market', 'Continue through the centre to Højbro Plads. You can see the earlier market in my evening walk. For a visit in 2026, use the new organizer’s dates below.'),
   { id: 'nikolaj-plads', name: 'Nikolaj Plads', shortName: 'Nikolaj Plads', category: 'photo', icon: 'camera', coordinates: [12.5810111, 55.6787944], text: 'Between Højbro Plads and Kongens Nytorv, my daytime route passes Nikolaj Plads. My photos show the brick tower and the outdoor tables beside it.' },
@@ -65,6 +65,32 @@ export const copenhagenStops: VisitorMapStop[] = [
   { id: 'grabrodretorv', name: 'Gråbrødretorv', shortName: 'Gråbrødretorv', category: 'photo', icon: 'camera', coordinates: [12.5757028, 55.6798806], text: 'Before returning to Nytorv, my daytime route passes Gråbrødretorv. My photos show the square in daylight and with its surrounding windows and tables lit up after dark.' },
   { ...eveningStop('return-nytorv', 'Return to Nytorv', '1:31:14 Nytorv Christmas Market', 'After the waterfront, my daytime route loops back through the city centre and finishes at Nytorv. Follow the full map for those return streets, or finish your visit at an earlier stop if that suits you.', 'photo'), coordinates: source.dayRoute[source.dayRoute.length - 1] as MapCoordinate },
 ];
+
+// Matched to Isaac's published chapter list for hxNiSmiEgDI, checked 5 December
+// 2026. The combined Nytorv/Gammeltorv pin covers two chapters; the final Nytorv
+// pin uses the return visit, not the first market chapter. No inferred timings.
+const daytimeStopChapters: Record<string, { time: string; place?: string }[]> = {
+  'city-hall': [{ time: '0:52' }],
+  nytorv: [{ time: '7:18', place: 'Nytorv' }, { time: '20:49', place: 'Gammeltorv' }],
+  'hojbro-plads': [{ time: '41:06' }],
+  'nikolaj-plads': [{ time: '58:04' }],
+  'kongens-nytorv': [{ time: '1:05:59' }],
+  nyhavn: [{ time: '1:20:17' }],
+  pistolstraede: [{ time: '1:59:33' }],
+  grabrodretorv: [{ time: '2:21:46' }],
+  'return-nytorv': [{ time: '2:28:54' }],
+};
+
+export const copenhagenStops: VisitorMapStop[] = routeStops.map(stop => ({
+  ...stop,
+  watch: [
+    ...(daytimeStopChapters[stop.id] ?? []).map(({ time, place }) => ({
+      label: `Daytime walk · ${place ? `${place} · ` : ''}${time}`,
+      href: `${copenhagenGuide.daytime.url}&t=${time.split(':').reduce((total, part) => total * 60 + Number(part), 0)}s`,
+    })),
+    ...(stop.watch ?? []),
+  ],
+}));
 
 const leadingPhotoIndexes: Record<string, number> = { 'city-hall': 4, nytorv: 0, 'hojbro-plads': 1, 'kongens-nytorv': 2, nyhavn: 3 };
 function stopPhotos(id: string) {
@@ -79,5 +105,5 @@ export const copenhagenVisitorMap: VisitorMapData = {
   routeDistanceNote: 'Includes detours and return streets', stationApproach: [],
   defaultToItinerary: true, stops: copenhagenStops.map(stop => ({ ...stop, photos: stopPhotos(stop.id) })),
   optionalRoutes: [{ id: 'evening-route', label: 'My evening filming route', coordinates: source.eveningSegments.flat() as MapCoordinate[], segments: source.eveningSegments as MapCoordinate[][] }],
-  itinerary: { title: 'Main stops on my suggested walk', introduction: 'Follow my daytime route from City Hall Square to the markets and waterfront, then back to Nytorv. The video links at each stop open my evening walk.', steps: copenhagenStops.map((stop, index) => ({ stopId: stop.id, title: stop.name, label: index === 0 ? 'Start' : index === copenhagenStops.length - 1 ? 'Finish' : 'Along the way', text: stop.text })) },
+  itinerary: { title: 'Main stops on my suggested walk', introduction: 'Follow my daytime route from City Hall Square to the markets and waterfront, then back to Nytorv. Each stop links to its moment in my daytime walk, with evening links where I filmed the same places after dark.', steps: copenhagenStops.map((stop, index) => ({ stopId: stop.id, title: stop.name, label: index === 0 ? 'Start' : index === copenhagenStops.length - 1 ? 'Finish' : 'Along the way', text: stop.text })) },
 };

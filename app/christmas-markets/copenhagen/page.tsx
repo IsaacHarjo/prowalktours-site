@@ -81,7 +81,7 @@ export default function CopenhagenChristmasPage() {
       <section id="walking-route" aria-labelledby="route-heading" className="scroll-mt-[var(--guide-scroll-offset,5rem)] border-y border-[#e1e3d9] bg-white">
         <div className={width + ' py-14 sm:py-16'}>
           <GuideSectionHeading id="route-heading" eyebrow="Explore Copenhagen on foot" title="Take a walk through Copenhagen’s Christmas markets" icon="walking" />
-          <p className={'mt-4 max-w-3xl ' + body}>I’ve used the full route from my daytime film, including its detours and return streets. The stops below highlight the main places along the way. Their video links open the same places in my evening walk.</p>
+          <p className={'mt-4 max-w-3xl ' + body}>I’ve used the full route from my daytime film, including its detours and return streets. The stops below link to the matching moments in my daytime walk. I’ve also kept the evening links where you can see the same places after dark.</p>
           <dl className="mt-6 grid gap-3 sm:grid-cols-3">
             {[["My suggested route", `${distance} km · includes detours`], ["Start", 'Rådhuspladsen'], ['Finish', 'Nytorv']].map(([label, value]) => <div key={label} className="rounded-xl bg-[#eaf0e8] px-5 py-4"><dt className="text-sm text-[#526258]">{label}</dt><dd className="mt-1 font-semibold">{value}</dd></div>)}
           </dl>
@@ -95,7 +95,7 @@ export default function CopenhagenChristmasPage() {
               {copenhagenStops.map((stop, index) => <li key={stop.id}>
                 <p className="text-sm font-semibold text-[#842d3f]">{index === 0 ? 'Start' : index === copenhagenStops.length - 1 ? 'Finish' : `Stop ${index + 1}`}</p>
                 <h3 className="mt-2 text-xl font-semibold">{stop.name}</h3><p className={'mt-3 ' + body}>{stop.text}</p>
-                {stop.watch?.map(watch => <a key={watch.href} href={watch.href} target="_blank" rel="noopener noreferrer" className={textLink}>{watch.label}</a>)}
+                <div className="mt-2 flex flex-wrap gap-x-4">{stop.watch?.map(watch => <a key={watch.href} href={watch.href} target="_blank" rel="noopener noreferrer" className={textLink}>{watch.label}</a>)}</div>
               </li>)}
             </ol>
           </GuideDisclosure>
