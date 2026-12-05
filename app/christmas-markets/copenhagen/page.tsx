@@ -11,7 +11,7 @@ import { copenhagenGuide as guide, copenhagenStops, copenhagenVisitorMap } from 
 import { copenhagenMarketPhotos } from '../../../lib/christmas/copenhagen-photos';
 import { walkingDistanceKm } from '../../../lib/guides/visitor-map-types';
 import { stringifyJsonLd } from '../../../lib/seo/jsonLd';
-import { CopenhagenMap, CopenhagenEveningVideo } from './CopenhagenGuideClient';
+import { CopenhagenMap, CopenhagenVideo } from './CopenhagenGuideClient';
 
 export const metadata: Metadata = {
   title: guide.title, description: guide.description, alternates: { canonical: guide.url },
@@ -151,9 +151,13 @@ export default function CopenhagenChristmasPage() {
       <section id="watch-walks" aria-labelledby="walks-heading" className="scroll-mt-[var(--guide-scroll-offset,5rem)] border-y border-[#dce1d6] bg-[#edf1e9]">
         <div className={width + ' py-14 sm:py-16'}>
           <GuideSectionHeading id="walks-heading" eyebrow="Explore through my walks" title="Watch my Copenhagen Christmas walks" icon="prowalk" />
+          <p className={'mt-4 ' + body}>Explore with me in daylight and after dark. Put on your headphones for the sounds of the streets and markets.</p>
           <div className="mt-8 grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
-            <div><CopenhagenEveningVideo /><a href={guide.evening.url} target="_blank" rel="noopener noreferrer" className={textLink + ' mt-2'}>Watch my evening walk on YouTube</a><p className={body}>Put on your headphones for the sounds of the streets and markets.</p></div>
-            <div><h3 className="text-2xl font-semibold">My daytime walk is on the way</h3><p className={'mt-4 ' + body}>I’m still editing the daytime video. You can already follow its full route on the map above, and explore the same places after dark in my published evening walk.</p><a href="#walking-route" className={primaryLink + ' mt-6'}>Explore my suggested daytime route</a></div>
+            {(['daytime', 'evening'] as const).map(timeOfDay => <div key={timeOfDay}>
+              <h3 className="mb-4 text-2xl font-semibold">My {timeOfDay} walk</h3>
+              <CopenhagenVideo timeOfDay={timeOfDay} />
+              <a href={guide[timeOfDay].url} target="_blank" rel="noopener noreferrer" className={textLink + ' mt-2'}>Watch my {timeOfDay} walk on YouTube</a>
+            </div>)}
           </div>
         </div>
       </section>

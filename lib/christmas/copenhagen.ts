@@ -5,24 +5,25 @@ import type { MapCoordinate } from '../guides/map-types';
 import type { VisitorMapData, VisitorMapStop } from '../guides/visitor-map-types';
 
 // Editorial guide data, not an export of the master tour Sheet.
-// Isaac supplied both maps, identified the evening video, and chose the day
-// route as his suggested walk. Do not infer a day-video URL or filming date.
+// Isaac supplied both maps and video URLs, and chose the day route as his
+// suggested walk. The daytime video became public on 5 December 2026.
 const eveningUrl = 'https://www.youtube.com/watch?v=DlCKK0Pg5FM';
 const tourismUrl = 'https://www.visitcopenhagen.com/copenhagen/this-is-copenhagen/seasons/christmas-markets-in-copenhagen';
 export const copenhagenGuide = {
   url: 'https://www.prowalktours.com/christmas-markets/copenhagen',
   title: 'Copenhagen Christmas Markets: My Guide & Walking Route | Prowalk Tours',
-  description: 'Explore Copenhagen’s Christmas markets with my suggested daytime walking route, evening film, 2026 market dates and practical links for your visit.',
+  description: 'Explore Copenhagen’s Christmas markets with my daytime and evening walks, suggested walking route, 2026 market dates and practical links for your visit.',
   hero: copenhagenHero,
   mobileHero: copenhagenMobileHero,
   personalTake: 'This was my first visit to Copenhagen, so everything was new and interesting to me. One thing that stood out right away was the prices! I hadn’t expected them to be so high. I also noticed how tall people were. I’m 6′3″, and suddenly I didn’t feel quite so tall anymore.',
   sundayVisit: 'When I went back on Sunday, 30 November 2025, it was much, much quieter. I started walking at 2:28 in the afternoon, hoping to film the daytime walk again, but there weren’t many people out or much going on. The whole market area around Kongens Nytorv was closed when I was there. That was my experience that afternoon; check the current opening hours before planning your own Sunday visit.',
-  personalTakeMore: 'I filmed the Christmas markets by day and in the evening. For your own visit, I suggest following my daytime route. I’ve brought it together here with my evening walk so you can explore the streets in daylight and see them after dark.',
+  personalTakeMore: 'I filmed the Christmas markets by day and in the evening. For your own visit, I suggest following my daytime route. I’ve included both films here so you can explore the streets in daylight and see them after dark.',
+  daytime: { youtubeId: 'hxNiSmiEgDI', url: 'https://www.youtube.com/watch?v=hxNiSmiEgDI', label: 'My Copenhagen Christmas market daytime walk', thumbnail: { src: 'https://i.ytimg.com/vi/hxNiSmiEgDI/hqdefault.jpg', alt: 'Colourful buildings and boats along Nyhavn on the cover of my Copenhagen daytime walk' } },
   evening: { youtubeId: 'DlCKK0Pg5FM', url: eveningUrl, label: 'My Copenhagen Christmas market evening walk', thumbnail: { src: '/copenhagen-christmas-guide/hero.jpg', alt: 'The cover of my Copenhagen Christmas market evening walk, showing City Hall and its Christmas tree' } },
   dayRouteUrl: source.daySourceUrl,
   eveningRouteUrl: source.eveningSourceUrl,
   checkedOn: '2026-12-01',
-  updatedOn: '2026-12-02',
+  updatedOn: '2026-12-05',
   markets: [
     { name: 'Nytorv & Gammeltorv', dates: '6 November–21 December 2026', admission: 'Free entry', text: 'My route visits these neighbouring squares near the beginning and returns to Nytorv at the end. The current organizer lists a Christmas market here for 2026.', href: 'https://julemarked.dk/en/', linkLabel: 'Market dates & visitor information' },
     { name: 'Højbro Plads', dates: '13 November–20 December 2026', admission: 'Free entry', text: 'There is a new market here in 2026, celebrating traditions from Denmark, Greenland and the Faroe Islands. The market you see in my earlier film may look different.', href: 'https://kbhjulemarked.dk/', linkLabel: 'Højbro Plads market information' },
