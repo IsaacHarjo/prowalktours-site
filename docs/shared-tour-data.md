@@ -73,6 +73,18 @@ datasets. Individual video page content and publication URLs remain intact. Migr
 those consumers and creating the Christmas hub are subsequent steps; no bulk page
 generation, raw footage import, or full CMS migration is part of this change.
 
+## Verified homepage uploads
+
+The homepage also reads `data/youtube/public-uploads.json` for explicitly verified
+public releases that have not yet been imported as master tour records. Copenhagen
+(`hxNiSmiEgDI`) was verified against the public channel feed and playable public
+watch-page metadata on 5 December 2026. Its publication timestamp comes from the
+feed and its duration from the player metadata. This archive preserves the newest
+walk through feed or metadata failures, without preventing newer verified uploads
+from replacing it. Its city/theme fields connect the featured video to a ready
+guide by video ID. It does not create a tour ID, map marker or timestamp index;
+Google Sheets remains the source for those records.
+
 ## Automatic Colmar guide uploads
 
 The Colmar guide combines public full-length Colmar Christmas tours from the

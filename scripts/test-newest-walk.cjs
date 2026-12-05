@@ -113,6 +113,23 @@ assert.equal(isFullLengthWalk(181), true);
     global.fetch = async () => ({ ok: true, text: async () => '<feed></feed>' });
     assert.equal(await getNewestWalk(fallback), fallback);
     assert.equal(await getNewestWalk({ ...fallback, durationSeconds: 180 }), undefined, 'Never use a Short as fallback');
+    const { validatePublicUploads } = load('lib/youtube/publicUploads.ts');
+    const savedCopenhagen = validatePublicUploads(require('../data/youtube/public-uploads.json'));
+    const copenhagen = savedCopenhagen.find(walk => walk.youtubeUrl.endsWith('hxNiSmiEgDI'));
+    assert(copenhagen);
+    const releases = [...savedColmar, ...savedCopenhagen];
+    global.fetch = async () => { throw Error('YouTube unavailable'); };
+    assert.equal((await getNewestWalk(fallback, [], releases)).youtubeUrl, copenhagen.youtubeUrl, 'Copenhagen survives a feed outage');
+    global.fetch = async () => ({ ok: true, text: async () => `<feed>${strasbourg}</feed>` });
+    assert.equal((await getNewestWalk(fallback, [], releases)).youtubeUrl, copenhagen.youtubeUrl, 'Copenhagen survives a stale feed');
+    global.fetch = async url => ({ ok: true, text: async () => new URL(url).searchParams.has('v')
+      ? playerPage('nextwalk001', 7000)
+      : `<feed>${entry('nextwalk001', 'My next walk', new Date().toISOString())}</feed>` });
+    assert.equal((await getNewestWalk(fallback, [], releases)).youtubeUrl, 'https://www.youtube.com/watch?v=nextwalk001', 'A newer full-length upload replaces Copenhagen');
+    for (const changed of [{ durationSeconds: 180 }, { publishedAt: '2099-01-01' }, { youtubeUrl: 'invalid' }, { siteTitle: 'Copenhagen #shorts' }]) {
+      assert.throws(() => validatePublicUploads([{ ...copenhagen, ...changed }]));
+    }
+    assert.throws(() => validatePublicUploads([copenhagen, copenhagen]));
   } finally { global.fetch = originalFetch; }
   console.log('Newest-walk selection, public-channel scope, refresh and fallback checks passed.');
 })().catch(error => { console.error(error); process.exitCode = 1; });

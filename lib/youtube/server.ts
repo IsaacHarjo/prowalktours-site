@@ -4,8 +4,10 @@ import { durationFromWatchPage, isFullLengthWalk, walkCandidatesFromFeed, type F
 import { fetchPublicFeed } from "./publicFeed";
 import savedColmarUploads from "../../data/youtube/colmar-uploads.json";
 import savedFreiburgUploads from "../../data/youtube/freiburg-uploads.json";
+import savedPublicUploads from "../../data/youtube/public-uploads.json";
+import { validatePublicUploads } from "./publicUploads";
 import { colmarUploadsFromFeed, mergeColmarUploads, validateColmarArchive } from "./colmarWalks";
-import { discoverFreiburgRelease, freiburgUploadsFromFeed, isFreiburgUpload, mergeFreiburgUploads, validateFreiburgArchive } from "./freiburgWalks";
+import { discoverFreiburgRelease, freiburgUploadsFromFeed, mergeFreiburgUploads, validateFreiburgArchive } from "./freiburgWalks";
 
 type CatalogWalk = FeaturedWalk & { durationSeconds: number };
 
@@ -71,8 +73,8 @@ export async function getFreiburgWalks(catalog: CatalogWalk[] = [], archive: Ver
 
 export async function getNewestWalk(fallback?: CatalogWalk, catalog: CatalogWalk[] = [], archive?: VerifiedFeedWalk[]): Promise<FeaturedWalk | undefined> {
   const saved = archive
-    ? [...validateColmarArchive(archive.filter(walk => !isFreiburgUpload(walk))), ...validateFreiburgArchive(archive.filter(isFreiburgUpload))]
-    : [...validateColmarArchive(savedColmarUploads), ...validateFreiburgArchive(savedFreiburgUploads), ...await getFreiburgRelease()];
+    ? validatePublicUploads(archive)
+    : [...validatePublicUploads(savedPublicUploads), ...validateColmarArchive(savedColmarUploads), ...validateFreiburgArchive(savedFreiburgUploads), ...await getFreiburgRelease()];
   saved.sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
   const safeFallback = fallback && isFullLengthWalk(fallback.durationSeconds) ? fallback : undefined;
   try {
