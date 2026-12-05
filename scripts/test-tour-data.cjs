@@ -67,7 +67,7 @@ for (const city of ['Colmar', 'Ribeauvillé', 'Kaysersberg', 'Riquewihr', 'Stras
   }
   assert.equal(places.find(place => place.city === 'Basel').country, 'Switzerland');
 }
-assert.equal(christmasWalks.length, 48);
+assert.equal(christmasWalks.length, 49);
 assert(!christmasWalks.some(w => ['de-0009', 'de-0018'].includes(w.id)));
 const selectChristmas = (filters) => christmas.filterChristmasWalks(christmasWalks, { ...christmas.emptyChristmasFilters, ...filters });
 assert.equal(selectChristmas({ country: 'France' }).length, 16);
@@ -75,11 +75,27 @@ assert.equal(selectChristmas({ country: 'Germany', region: 'Bavaria', year: '202
 assert.equal(selectChristmas({ query: 'ribeauville' }).length, 2, 'Accent-insensitive destination search');
 assert.equal(selectChristmas({ country: 'Italy', city: 'Colmar' }).length, 0);
 assert.equal(selectChristmas({ query: 'no-such-market-zzzz' }).length, 0);
-assert.equal(christmas.buildChristmasCatalog(data.discoveryVideos, []).length, 48, 'Missing coordinates must not remove searchable Christmas walks');
+assert.equal(christmas.buildChristmasCatalog(data.discoveryVideos, []).length, 49, 'Missing coordinates must not remove searchable Christmas walks');
 assert.equal(christmas.buildChristmasCatalog(data.discoveryVideos, []).find(w => w.id === 'hu-0002').filmedYear, null, 'An unverified filming date stays unknown');
 assert(fs.existsSync(path.join('public', christmas.christmasHero.src)));
-assert.equal(data.tours.length, 562, 'Review this baseline when importing new tours');
-assert.equal(data.publicTours.length, 543);
+assert.equal(data.tours.length, 563, 'Review this baseline when importing new tours');
+assert.equal(data.publicTours.length, 544);
+// Copenhagen's public daytime release must reach all shared discovery surfaces.
+const copenhagenDay = data.discoveryVideos.find(t => t.id === 'dk-0002');
+assert.equal(copenhagenDay.youtubeUrl, 'https://www.youtube.com/watch?v=hxNiSmiEgDI');
+assert.equal(copenhagenDay.videoType, 'day-walk');
+assert.deepEqual(copenhagenDay.filmingDates, ['2025-11-29']);
+assert.equal(copenhagenDay.watchHref, copenhagenDay.youtubeUrl);
+const denmarkWalks = load('lib/tours/countryWalks.ts').getCountryWalkGroups('Denmark').flatMap(group => group.walks);
+assert.deepEqual(new Set(denmarkWalks.map(walk => walk.id)), new Set(['dk-0001', 'dk-0002']));
+assert.equal(denmarkWalks.find(walk => walk.id === 'dk-0002').href, copenhagenDay.youtubeUrl);
+const copenhagenPin = data.worldTours.find(t => t.tourId === 'dk-0002');
+assert.equal(copenhagenPin.mapGroup, 'Denmark');
+assert.deepEqual([copenhagenPin.longitude, copenhagenPin.latitude], load('lib/christmas/copenhagen-route.json').dayRoute[0]);
+const copenhagenChapters = data.searchHits.filter(hit => hit.tour_id === 'dk-0002');
+assert.equal(copenhagenChapters.length, 26);
+assert.equal(copenhagenChapters.find(hit => hit.highlight_title.includes('Rundetårn')).seconds, 7935);
+assert(copenhagenChapters.every(hit => hit.youtube_url === copenhagenDay.youtubeUrl && hit.seconds < copenhagenDay.durationSeconds));
 const morning = data.publicTours.find(t => t.tourId === 'fr-0042');
 assert.equal(morning.youtubeId, 'IPcbjNY3kPk');
 assert.equal(morning.durationSeconds, 1188);
@@ -107,7 +123,7 @@ for (const [city, id, count] of [['riquewihr', 'fr-0039', 26], ['strasbourg', 'f
   assert(fs.existsSync(path.join('public', draft.hero)));
 }
 assert.deepEqual(new Set(data.worldTours.map(t => t.tourId)), new Set(data.discoveryVideos.map(v => v.id)));
-assert.equal(data.publicTours.filter(t => t.themes.includes('christmas-market')).length, 48);
+assert.equal(data.publicTours.filter(t => t.themes.includes('christmas-market')).length, 49);
 assert.equal(data.tours.find(t => t.tourId === 'de-0009').youtubeAvailability, 'members-only');
 assert.equal(data.tours.find(t => t.tourId === 'de-0018').youtubeAvailability, 'members-only');
 assert(!data.discoveryVideos.some(v => ['de-0009', 'de-0018', 'it-0373'].includes(v.id)));
@@ -256,4 +272,4 @@ assert.equal(data.searchHits.filter(h => h.tour_id === 'fr-0040').length, 38);
 assert.equal(sitemap.filter(entry => entry.url.endsWith(riquewihrPath)).length, 1);
 assert.equal(sitemap.filter(entry => entry.url.endsWith('/christmas-markets/colmar')).length, 1);
 assert(!sitemap.some(entry => entry.url.includes('home-preview')));
-console.log('PASS: 562 records; 543 shared map/search tours; 48 Christmas tours; Colmar film links, timestamps, photos, sitemap and data validation.');
+console.log('PASS: 563 records; 544 shared map/search tours; 49 Christmas tours; Copenhagen discovery, country page, map and chapters; Colmar film links, timestamps, photos, sitemap and data validation.');

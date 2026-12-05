@@ -76,7 +76,7 @@ generation, raw footage import, or full CMS migration is part of this change.
 ## Verified homepage uploads
 
 The homepage also reads `data/youtube/public-uploads.json` for explicitly verified
-public releases that have not yet been imported as master tour records. Copenhagen
+public releases, including those not yet imported as master tour records. Copenhagen
 (`hxNiSmiEgDI`) was verified against the public channel feed and playable public
 watch-page metadata on 5 December 2026. Its publication timestamp comes from the
 feed and its duration from the player metadata. This archive preserves the newest
@@ -84,6 +84,16 @@ walk through feed or metadata failures, without preventing newer verified upload
 from replacing it. Its city/theme fields connect the featured video to a ready
 guide by video ID. It does not create a tour ID, map marker or timestamp index;
 Google Sheets remains the source for those records.
+
+Copenhagen's daytime walk is also registered as permanent ID `dk-0002` in
+`data/maps/library-additions.csv`, with its 26 published chapters in the single
+`data/import/all-highlights.csv` index. The public description supplies the filming
+date (29 November 2025, with the opening minutes filmed on 1 December), distance,
+temperature and chapters; the owner's daytime route supplies the start coordinate.
+This catalog row feeds site search, the Denmark walk list and the homepage world
+map. Copy the row and chapters into `Prowalk_Tours_Master_Maps` before the next
+export, preserving `dk-0002` and its slug. Mirror the row in Denmark's public
+My Maps as part of upstream upkeep; those external sources have not been changed.
 
 ## Automatic Colmar guide uploads
 
